@@ -33,7 +33,7 @@ For a walkthrough of the pipeline, data model, and AI agents, see the [architect
 | Layer | Tools |
 | --- | --- |
 | Runtime | Python 3.12, managed with [uv](https://docs.astral.sh/uv/) |
-| Storage | PostgreSQL 17 via Docker Compose, SQLAlchemy |
+| Storage | PostgreSQL 17, SQLAlchemy |
 | Ingestion | feedparser, youtube-transcript-api, Docling |
 | AI | OpenAI API with Pydantic models for structured output |
 | Delivery | Gmail SMTP, Markdown rendered to HTML |
@@ -43,7 +43,7 @@ For a walkthrough of the pipeline, data model, and AI agents, see the [architect
 ### Prerequisites
 
 - Python 3.12+ and [uv](https://docs.astral.sh/uv/)
-- Docker
+- PostgreSQL 17, either through Docker or installed natively
 - An OpenAI API key
 - A Gmail account with two-factor authentication and an [app password](https://support.google.com/accounts/answer/185833)
 
@@ -51,8 +51,24 @@ For a walkthrough of the pipeline, data model, and AI agents, see the [architect
 
 ```bash
 uv sync
-docker compose -f docker/docker-compose.yml up -d
 cp app/example.env .env        # then fill in your values
+```
+
+Start PostgreSQL with Docker:
+
+```bash
+docker compose -f docker/docker-compose.yml up -d
+```
+
+Or, against a native PostgreSQL install, create the database once:
+
+```bash
+createdb -h localhost -U postgres briefly
+```
+
+Either way, finish by creating the tables:
+
+```bash
 uv run python -m app.database.create_tables
 ```
 
