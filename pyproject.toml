@@ -1,7 +1,7 @@
 [project]
-name = "ai-news-aggregator"
+name = "briefly"
 version = "0.1.0"
-description = "Add your description here"
+description = "AI news aggregator that emails a personalized daily digest of AI updates"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

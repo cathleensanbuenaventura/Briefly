@@ -1,11 +1,11 @@
 services:
   postgres:
     image: postgres:17
-    container_name: ai-news-aggregator-db
+    container_name: briefly-db
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      POSTGRES_DB: ${POSTGRES_DB:-ai_news_aggregator}
+      POSTGRES_DB: ${POSTGRES_DB:-briefly}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
